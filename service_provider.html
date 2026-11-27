@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Providers | Your Perfect Day</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mock-banner top-banner">⚠️ This is a mock website and not a real business!</div>
+
+    <canvas id="sparkleCanvas"></canvas>
+
+    <header class="provider-header">
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
+        <h1 class="float-text">Our Partner Providers</h1>
+        <p class="float-text delay-1">Explore top-rated venues, caterers, attire, and decor specialists curated for your events.</p>
+    </header>
+
+    <main class="provider-main-container">
+
+        <!-- Section 1: Venues -->
+        <section class="category-section">
+            <div class="category-header">
+                <h2>Venues</h2>
+                <p>Find breathtaking spaces, banquet halls, and outdoor gardens.</p>
+            </div>
+            
+            <div class="carousel-wrapper">
+                <button class="arrow-btn left-arrow" aria-label="Scroll left">&#10094;</button>
+                <div class="cards-carousel">
+                    <div class="business-card">
+                        <div class="logo-placeholder"><span>Venue A Logo</span></div>
+                        <h3>Grand Ballroom</h3>
+                        <p class="tagline">Luxury Indoor Venues</p>
+                        <a href="hub.html?event=wedding" class="card-btn">Book via Hub</a>
+                    </div>
+                    <div class="business-card featured">
+                        <span class="featured-badge">Featured</span>
+                        <div class="logo-placeholder"><span>Venue B Logo</span></div>
+                        <h3>Crystal Palace</h3>
+                        <p class="tagline">Premium Event Spaces</p>
+                        <a href="hub.html?event=wedding" class="card-btn">Book via Hub</a>
+                    </div>
+                    <div class="business-card">
+                        <div class="logo-placeholder"><span>Venue C Logo</span></div>
+                        <h3>Sunset Gardens</h3>
+                        <p class="tagline">Scenic Outdoor Hosting</p>
+                        <a href="hub.html?event=wedding" class="card-btn">Book via Hub</a>
+                    </div>
+                    <div class="business-card add-card">
+                        <a href="javascript:void(0);" class="add-card-content" onclick="openBusinessModal('Venue')">
+                            <div class="plus-icon">+</div>
+                            <h4>Want to add your business?</h4>
+                            <p>Register Venue on Your Perfect Day</p>
+                        </a>
+                    </div>
+                </div>
+                <button class="arrow-btn right-arrow" aria-label="Scroll right">&#10095;</button>
+            </div>
+        </section>
+
+        <!-- Section 2: Caterers -->
+        <section class="category-section">
+            <div class="category-header">
+                <h2>Caterers</h2>
+                <p>Gourmet dining, custom buffets, and specialized culinary menus.</p>
+            </div>
+            
+            <div class="carousel-wrapper">
+                <button class="arrow-btn left-arrow" aria-label="Scroll left">&#10094;</button>
+                <div class="cards-carousel">
+                    <div class="business-card">
+                        <div class="logo-placeholder"><span>Caterer A Logo</span></div>
+                        <h3>Artisan Bites</h3>
+                        <p class="tagline">Custom Buffet & Finger Foods</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card featured">
+                        <span class="featured-badge">Featured</span>
+                        <div class="logo-placeholder"><span>Caterer B Logo</span></div>
+                        <h3>Royal Feast Caterers</h3>
+                        <p class="tagline">Full-Service Fine Dining</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card">
+                        <div class="logo-placeholder"><span>Caterer C Logo</span></div>
+                        <h3>Sweet & Savory Co.</h3>
+                        <p class="tagline">Desserts & Refreshments</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card add-card">
+                        <a href="javascript:void(0);" class="add-card-content" onclick="openBusinessModal('Caterer')">
+                            <div class="plus-icon">+</div>
+                            <h4>Want to add your business?</h4>
+                            <p>Register Caterer on Your Perfect Day</p>
+                        </a>
+                    </div>
+                </div>
+                <button class="arrow-btn right-arrow" aria-label="Scroll right">&#10095;</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Dresses & Attire -->
+        <section class="category-section">
+            <div class="category-header">
+                <h2>Dresses & Attire</h2>
+                <p>Bridal wear, suits, evening gowns, and tailored fashion services.</p>
+            </div>
+            
+            <div class="carousel-wrapper">
+                <button class="arrow-btn left-arrow" aria-label="Scroll left">&#10094;</button>
+                <div class="cards-carousel">
+                    <div class="business-card">
+                        <div class="logo-placeholder"><span>Dress A Logo</span></div>
+                        <h3>Elegant Couture</h3>
+                        <p class="tagline">Bridal & Formal Wear</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card featured">
+                        <span class="featured-badge">Featured</span>
+                        <div class="logo-placeholder"><span>Dress B Logo</span></div>
+                        <h3>Velvet & Lace</h3>
+                        <p class="tagline">Custom Event Gowns</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card">
+                        <div class="logo-placeholder"><span>Dress C Logo</span></div>
+                        <h3>Gentleman's Fit</h3>
+                        <p class="tagline">Tailored Suits & Tuxedos</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card add-card">
+                        <a href="javascript:void(0);" class="add-card-content" onclick="openBusinessModal('Dresses & Attire')">
+                            <div class="plus-icon">+</div>
+                            <h4>Want to add your business?</h4>
+                            <p>Register Boutique on Your Perfect Day</p>
+                        </a>
+                    </div>
+                </div>
+                <button class="arrow-btn right-arrow" aria-label="Scroll right">&#10095;</button>
+            </div>
+        </section>
+
+        <!-- Section 4: Decorations -->
+        <section class="category-section">
+            <div class="category-header">
+                <h2>Decorations</h2>
+                <p>Floral arrangements, ambient lighting, stage setups, and custom themes.</p>
+            </div>
+            
+            <div class="carousel-wrapper">
+                <button class="arrow-btn left-arrow" aria-label="Scroll left">&#10094;</button>
+                <div class="cards-carousel">
+                    <div class="business-card">
+                        <div class="logo-placeholder"><span>Decor A Logo</span></div>
+                        <h3>Bloom & Glow</h3>
+                        <p class="tagline">Floral & Table Design</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card featured">
+                        <span class="featured-badge">Featured</span>
+                        <div class="logo-placeholder"><span>Decor B Logo</span></div>
+                        <h3>Dream Concept Decor</h3>
+                        <p class="tagline">Full Event Styling & Lights</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card">
+                        <div class="logo-placeholder"><span>Decor C Logo</span></div>
+                        <h3>Rustic Charm</h3>
+                        <p class="tagline">Vintage & Outdoor Styling</p>
+                        <a href="cherry_pick.html" class="card-btn">Book via Filter</a>
+                    </div>
+                    <div class="business-card add-card">
+                        <a href="javascript:void(0);" class="add-card-content" onclick="openBusinessModal('Decorations')">
+                            <div class="plus-icon">+</div>
+                            <h4>Want to add your business?</h4>
+                            <p>Register Decor on Your Perfect Day</p>
+                        </a>
+                    </div>
+                </div>
+                <button class="arrow-btn right-arrow" aria-label="Scroll right">&#10095;</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Business Partner Registration Modal -->
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title">Join Your Perfect Day!</h2>
+            <p class="modal-subtitle">Register your business to get matched with event hosts.</p>
+            
+            <form id="businessRegForm" class="booking-form" onsubmit="submitBusinessRegistration(event)">
+                <input type="text" id="ownerName" placeholder="Your Name (Student / Owner) *" required>
+                <input type="text" id="businessName" placeholder="Business Brand Name *" required>
+                <select id="businessCategory" required>
+                    <option value="Venue">Category: Venue</option>
+                    <option value="Caterer">Category: Caterer</option>
+                    <option value="Dresses & Attire">Category: Dresses & Attire</option>
+                    <option value="Decorations">Category: Decorations</option>
+                </select>
+                <select id="businessTier" required>
+                    <option value="$ (Budget)">Price Tier: $ (Budget)</option>
+                    <option value="$$ (Mid-Range)">Price Tier: $$ (Mid-Range)</option>
+                    <option value="$$$ (Luxury)">Price Tier: $$$ (Luxury)</option>
+                </select>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="businessAgentCheck" checked>
+                    <span>Allow Middleman Agents to bring me clients</span>
+                </label>
+
+                <button type="submit" id="businessSubmitBtn" class="btn btn-provider" style="width: 100%; border: none; cursor: pointer; margin-top: 0.5rem;">
+                    Submit Business Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="mock-banner bottom-banner">⚠️ This is a mock website and not a real business!</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

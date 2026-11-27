@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Planning Hub | Your Perfect Day</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mock-banner top-banner">⚠️ This is a mock website and not a real business!</div>
+
+    <canvas id="sparkleCanvas"></canvas>
+
+    <header class="provider-header">
+        <a href="service_requester.html" class="back-link">&larr; Back to Event Types</a>
+        <h1 id="hubTitle" class="float-text">👰 Event Planning Hub</h1>
+        <p id="hubSubtitle" class="float-text delay-1">Congrats on your big day! How would you like to build your package today?</p>
+    </header>
+
+    <main class="provider-main-container">
+
+        <!-- STEP 1: The Choice Gateway -->
+        <div id="gatewaySection" class="category-section text-center" style="max-width: 700px; margin: 0 auto; text-align: center;">
+            <h2 style="color: #ff6b6b; margin-bottom: 1rem;">Choose Your Planning Style</h2>
+            <p style="margin-bottom: 2rem;">Select how you want to find your caterer and vendors:</p>
+            
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <button onclick="startChatbot()" class="btn btn-provider" style="cursor: pointer; border: none;">
+                    🤖 Chat with AI Assistant 
+                </button>
+                <a id="cherryPickLink" href="cherry_pick.html" class="btn btn-requester" style="text-decoration: none; display: inline-flex; align-items: center;">
+                    🔍 Cherry-Pick & Filter 
+                </a>
+            </div>
+        </div>
+
+        <!-- STEP 2: The Chatbot Interface -->
+        <div id="chatbotSection" class="category-section chatbot-box" style="display: none; max-width: 750px; margin: 0 auto;">
+            <div class="chat-header">
+                <h3>CaterMatch AI Assistant</h3>
+                <span class="online-indicator">● Active</span>
+            </div>
+
+            <div id="chatMessages" class="chat-messages-container"></div>
+            <div id="chatOptions" class="chat-options-container"></div>
+        </div>
+
+    </main>
+
+    <!-- Booking & Middleman Agent Modal -->
+    <div id="agentModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeAgentModal()">&times;</button>
+            <h2 class="modal-title">Finalize Your Booking</h2>
+            <p class="modal-subtitle">Confirm your AI-curated bundle below!</p>
+            
+            <div style="background: rgba(255,107,107,0.08); padding: 0.8rem; border-radius: 12px; margin-bottom: 1rem;">
+                <p style="font-weight: 600; color: #333; font-size: 0.9rem;">Package: <span id="selectedBundleName" style="color: #ff6b6b;">Package</span></p>
+            </div>
+
+            <form id="aiBookingForm" class="booking-form" onsubmit="submitAiBooking(event)">
+                <input type="text" id="aiBookerName" placeholder="Your Full Name *" required>
+                <input type="date" id="aiEventDate" required>
+                
+                <label class="checkbox-row">
+                    <input type="checkbox" id="aiAgentCheck" checked>
+                    <span>Assign a Middleman Agent (handles negotiations & tastings)</span>
+                </label>
+
+                <button type="submit" id="aiSubmitBtn" class="btn btn-provider" style="width: 100%; border: none; cursor: pointer; margin-top: 0.5rem;">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="mock-banner bottom-banner">⚠️ This is a mock website and not a real business!</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

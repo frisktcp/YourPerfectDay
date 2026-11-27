@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherry-Pick & Filter | Your Perfect Day</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mock-banner top-banner">⚠️ This is a mock website and not a real business!</div>
+
+    <canvas id="sparkleCanvas"></canvas>
+
+    <header class="provider-header">
+        <a id="backToHubLink" href="service_requester.html" class="back-link">&larr; Back to Event Hub</a>
+        <h1 class="float-text">🔍 Cherry-Pick & Filter</h1>
+        <p class="float-text delay-1">Search vendors directly by budget, service type, and custom tags.</p>
+    </header>
+
+    <main class="provider-main-container">
+
+        <div class="category-section" style="max-width: 900px; margin: 0 auto 2.5rem;">
+            <div class="filter-search-bar">
+                <input type="text" id="searchInput" onkeyup="filterVendors()" placeholder="Search by name, cuisine, or style (e.g. Garden, Buffet, Formal)...">
+            </div>
+
+            <div class="filter-tags-container">
+                <span class="filter-label">Category:</span>
+                <button class="filter-chip active" onclick="setCategoryFilter('all', this)">All</button>
+                <button class="filter-chip" onclick="setCategoryFilter('venue', this)">Venues</button>
+                <button class="filter-chip" onclick="setCategoryFilter('caterer', this)">Caterers</button>
+                <button class="filter-chip" onclick="setCategoryFilter('dress', this)">Dresses</button>
+                <button class="filter-chip" onclick="setCategoryFilter('decor', this)">Decor</button>
+            </div>
+
+            <div class="filter-tags-container" style="margin-top: 0.8rem;">
+                <span class="filter-label">Budget:</span>
+                <button class="filter-chip active" onclick="setBudgetFilter('all', this)">All Prices</button>
+                <button class="filter-chip" onclick="setBudgetFilter('low', this)">$ (Budget)</button>
+                <button class="filter-chip" onclick="setBudgetFilter('mid', this)">$$ (Mid-Range)</button>
+                <button class="filter-chip" onclick="setBudgetFilter('high', this)">$$$ (Luxury)</button>
+            </div>
+        </div>
+
+        <div id="vendorGrid" class="event-panels-grid">
+            <div class="business-card vendor-item" data-category="venue" data-budget="high" data-tags="crystal palace luxury indoor venue banquet">
+                <div class="logo-placeholder"><span>Venue Logo</span></div>
+                <h3>Crystal Palace</h3>
+                <p class="tagline">Premium Event Spaces</p>
+                <span class="price-tag">$$$ (Luxury)</span>
+                <button class="card-btn" style="border:none; cursor:pointer;" onclick="openVendorBooking('Crystal Palace (Venue)')">Book / Request</button>
+            </div>
+
+            <div class="business-card vendor-item" data-category="venue" data-budget="mid" data-tags="sunset gardens outdoor scenic garden">
+                <div class="logo-placeholder"><span>Venue Logo</span></div>
+                <h3>Sunset Gardens</h3>
+                <p class="tagline">Scenic Outdoor Hosting</p>
+                <span class="price-tag">$$ (Mid-Range)</span>
+                <button class="card-btn" style="border:none; cursor:pointer;" onclick="openVendorBooking('Sunset Gardens (Venue)')">Book / Request</button>
+            </div>
+
+            <div class="business-card vendor-item" data-category="caterer" data-budget="high" data-tags="royal feast caterers full-service fine dining buffet">
+                <div class="logo-placeholder"><span>Caterer Logo</span></div>
+                <h3>Royal Feast Caterers</h3>
+                <p class="tagline">Full-Service Fine Dining</p>
+                <span class="price-tag">$$$ (Luxury)</span>
+                <button class="card-btn" style="border:none; cursor:pointer;" onclick="openVendorBooking('Royal Feast Caterers')">Book / Request</button>
+            </div>
+
+            <div class="business-card vendor-item" data-category="caterer" data-budget="low" data-tags="artisan bites custom buffet finger foods snacks">
+                <div class="logo-placeholder"><span>Caterer Logo</span></div>
+                <h3>Artisan Bites</h3>
+                <p class="tagline">Custom Buffet & Finger Foods</p>
+                <span class="price-tag">$ (Budget)</span>
+                <button class="card-btn" style="border:none; cursor:pointer;" onclick="openVendorBooking('Artisan Bites Catering')">Book / Request</button>
+            </div>
+
+            <div class="business-card vendor-item" data-category="dress" data-budget="mid" data-tags="velvet lace custom event gowns bridal formal">
+                <div class="logo-placeholder"><span>Dress Logo</span></div>
+                <h3>Velvet & Lace</h3>
+                <p class="tagline">Custom Event Gowns</p>
+                <span class="price-tag">$$ (Mid-Range)</span>
+                <button class="card-btn" style="border:none; cursor:pointer;" onclick="openVendorBooking('Velvet & Lace Attire')">Book / Request</button>
+            </div>
+
+            <div class="business-card vendor-item" data-category="decor" data-budget="low" data-tags="bloom glow floral table design rustic flowers">
+                <div class="logo-placeholder"><span>Decor Logo</span></div>
+                <h3>Bloom & Glow</h3>
+                <p class="tagline">Floral & Table Design</p>
+                <span class="price-tag">$ (Budget)</span>
+                <button class="card-btn" style="border:none; cursor:pointer;" onclick="openVendorBooking('Bloom & Glow Decor')">Book / Request</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Vendor Booking Modal -->
+    <div id="vendorBookingModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeVendorModal()">&times;</button>
+            <h2 class="modal-title">Book Vendor</h2>
+            <p class="modal-subtitle">Selected: <strong id="chosenVendorTitle" style="color:#ff6b6b;">Vendor</strong></p>
+            
+            <form id="filterBookingForm" class="booking-form" onsubmit="submitFilterBooking(event)">
+                <input type="text" id="filterBookerName" placeholder="Your Full Name *" required>
+                <input type="date" id="filterEventDate" required>
+                <input type="text" id="filterNotes" placeholder="Guest count or special requests (optional)">
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="filterAgentCheck">
+                    <span>Assign a Middleman Agent to negotiate for me</span>
+                </label>
+
+                <button type="submit" id="filterSubmitBtn" class="btn btn-requester" style="width: 100%; border: none; cursor: pointer; margin-top: 0.5rem;">
+                    Submit Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="mock-banner bottom-banner">⚠️ This is a mock website and not a real business!</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
